@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 :root {
     --light-theme-primary: rgb(255, 255, 255);
     --light-theme-secondary: rgb(222, 222, 222);
@@ -15,6 +17,7 @@ body, div#root {
     display: flex;
     align-items: center;
     flex-direction: column;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {

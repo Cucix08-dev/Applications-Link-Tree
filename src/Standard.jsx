@@ -1,3 +1,5 @@
+import AppCard from './AppCard';
+
 function Standard() {
     const standardApplications = [
         {
@@ -11,58 +13,51 @@ function Standard() {
             url: "https://www.win-rar.com/start.html?&L=11"
         },
         {
-            name: "Google Chrome",
-            icon: "https://www.google.com/chrome/static/images/chrome-logo-m100.svg",
-            url: "https://www.google.com/intl/it_it/chrome/"
+            name: "Steam",
+            icon: "//thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Steam_icon_logo.svg/960px-Steam_icon_logo.svg.png?utm_source=it.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+            url: "https://store.steampowered.com/about/?l=italian"
         },
         {
-            name: "Firefox",
-            icon: "https://www.firefox.com/media/img/logos/firefox/firefox-logo.svg",
-            url: "https://www.firefox.com/it/download/windows/"
-        },
-        {
-            name: "Tor",
-            icon: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Tor-logo-2011-flat.svg/3840px-Tor-logo-2011-flat.svg.png?utm_source=it.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-            url: "https://download.torproject.org/"
-        },
-        {
-            name: "OperaGX",
-            icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIMuLL-ZcLqUctKB_oS6fxrNCS7QKSg9Us2JY44ZTELg&s=10",
-            url: "https://www.opera.com/it/download"
+            name: "Epic Games",
+            icon: "https://upload.wikimedia.org/wikipedia/commons/3/31/Epic_Games_logo.svg?utm_source=it.wikipedia.org&utm_campaign=index&utm_content=original",
+            url: "https://store.epicgames.com/download?lang=it"
         }
+
+        
     ];
+
+    /* 
+    TODO {
+        AGGIUNGERE -> {
+            TeamViewer,
+            Malwarebytes,
+            Curseforge,
+            CapCut,
+            Photoshop,
+            Cisco,
+            TunnelBear,
+            OBS,
+            Logitech GHUB,
+            eDEX-UI,
+            Oracle VM VirtualBox,
+            Voxal,
+            Notepad++,
+            LOVE,
+            GameMaker,
+            HandBrake,
+            Paint.net,
+            Antigravity,
+            Claude code,
+            FxSound
+            
+        }
+    }
+    */
 
     return (
         <>
             {standardApplications.map((app) => (
-                <div key={app.name} className="application">
-                    <div style={{
-                        display: "flex",
-                        alignItems: "center"
-                    }}>
-                        <div style={{
-                            display: "flex",
-                            alignItems: "center",
-                            width: "100%"
-                        }}>
-                            <div className="img-application" style={{
-                                backgroundImage: `url(${app.icon})`
-                            }}></div>
-                            <span className="name-application">{app.name}</span>
-                        </div>
-                        
-                    </div>
-                    <div style={{
-                        width:"100%",
-                        display: "flex",
-                        justifyContent: "center"
-                    }}>
-                        <a href={app.url} className="download-application" target="_blank" rel="noopener noreferrer">
-                            Scarica
-                        </a>
-                    </div>
-                    
-                </div>
+                <AppCard key={app.name} app={app} />
             ))}
         </>
     );
