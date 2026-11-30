@@ -1,0 +1,138 @@
+header {
+    width: 100%;
+    border-bottom: solid 2px;
+}
+
+header > h1 {
+    margin: 0;
+    text-align: center;
+    padding: min(5%,20px) 0;
+}
+
+nav, ul {
+    display: flex;
+    width: 100%;
+}
+
+ul {
+    list-style: none;
+    justify-content: space-around;
+}
+
+ul > li {
+    padding: 10px;
+    border: solid 2px;
+    border-radius: 10px;
+    cursor: pointer;
+
+    transition: border-color ease 0.4s;
+}
+
+main {
+    display: grid;
+    justify-items: center;
+    grid-template-columns: repeat(3,1fr);
+    gap: 60px;
+    width: 85%;
+    padding: 20px;
+}
+
+/* APPLICATION CONTAINER */
+
+.application {
+    width: 100%;
+    padding: 3%;
+    border: solid 2px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.img-application {
+    width: 20%;
+    aspect-ratio: 1/1;
+    border-radius: 10px;
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+.name-application {
+    width: 80%;
+    text-align: center;
+}
+
+.download-application {
+    width: 40%;
+    aspect-ratio: 2/1;
+
+    border: solid 2px;
+    border-radius: 20px;
+    margin-top: min(10%,20px);
+    text-decoration: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (prefers-color-scheme: dark) {
+    header {
+        border-bottom-color: var(--dark-theme-secondary);
+    }
+
+    header > h1 {
+        color: var(--light-theme-primary);
+        text-shadow: 0 0 10px var(--light-theme-primary);
+    }
+
+    ul > li {
+        color: rgb(146, 146, 146);
+        border-color: var(--dark-theme-secondary);
+    }
+
+    header > nav > ul > li.selected, header > nav > ul > li:hover {
+        color: rgb(193, 193, 193);
+        border-color: rgb(92, 92, 92);
+    }
+
+    .application {
+        border-color: rgb(92, 92, 92);
+    }
+
+    .download-application {
+        border-color: rgb(92, 92, 92);
+        color: rgb(92, 92, 92);
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    header {
+        border-bottom-color: var(--light-theme-secondary);
+    }
+
+    header > h1 {
+        color: var(--dark-theme-primary);
+        text-shadow: 0 0 10px var(--dark-theme-primary);
+    }
+
+    ul > li {
+        color: rgb(135, 135, 135);
+        border-color: var(--light-theme-secondary);
+    }
+
+    header > nav > ul > li.selected, header > nav > ul > li:hover {
+        color: rgb(94, 94, 94);
+        border-color: rgb(161, 161, 161);
+    }
+
+    .application {
+        border-color: rgb(149, 149, 149);
+    }
+
+    .download-application {
+        border-color: rgb(149, 149, 149);
+        color: rgb(149, 149, 149);
+    }
+}

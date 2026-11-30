@@ -1,0 +1,30 @@
+:root {
+    --light-theme-primary: rgb(255, 255, 255);
+    --light-theme-secondary: rgb(222, 222, 222);
+
+    --dark-theme-primary: rgb(35, 35, 35);
+    --dark-theme-secondary: rgb(43, 43, 43);
+}
+
+body, div#root {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: var(--dark-theme-primary);
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    body {
+        background-color: var(--light-theme-primary);
+    }
+}
