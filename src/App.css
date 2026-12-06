@@ -29,7 +29,7 @@ ul > li {
     border: solid 2px;
     border-radius: 10px;
     cursor: pointer;
-    font-size: 0.95rem;
+    font-size: clamp(0.8rem, 1.7vw, 1rem);
     letter-spacing: 0.5px;
 
     transition: border-color ease 0.3s, color ease 0.3s, background-color ease 0.3s;
@@ -58,8 +58,15 @@ main {
     justify-content: center;
     gap: 4px;
     box-sizing: border-box;
+    opacity: 0;
+    transform: translateY(20px);
 
-    transition: transform ease 0.25s, box-shadow ease 0.25s, border-color ease 0.25s;
+    transition: opacity 1s ease-out, transform ease-out 0.4s, box-shadow ease 0.25s, border-color ease 0.25s;
+}
+
+.application.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .application:hover {
@@ -107,6 +114,27 @@ main {
 .download-application:hover {
     transform: scale(1.04);
 }
+
+@media (max-width: 575px) {
+    nav, ul {
+        flex-wrap: wrap;
+    }
+}
+
+/* MEDIA FOR GRID */
+@media (max-width: 790px) {
+    main {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    main {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+/* MEDIA FOR THEMES */
 
 @media (prefers-color-scheme: dark) {
     header {

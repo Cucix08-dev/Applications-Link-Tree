@@ -1,6 +1,36 @@
+import { useEffect, useRef, useState } from 'react';
+
 function AppCard({ app }) {
+    const cardRef = useRef(null);
+    const [isVisible, setIsVisible] = useState(false);
+
+    useEffect(() => {
+        const element = cardRef.current;
+        if (!element) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setIsVisible(true);
+                    observer.unobserve(element);
+                }
+            },
+            {
+                threshold: 0,
+                rootMargin: '50px' 
+            }
+        );
+
+        observer.observe(element);
+
+        return () => observer.disconnect();
+    }, []);
+
     return (
-        <div className="application">
+        <div
+            ref={cardRef}
+            className={`application ${isVisible ? 'visible' : ''}`}
+        >
             <div style={{
                 display: 'flex',
                 alignItems: 'center'
@@ -12,7 +42,9 @@ function AppCard({ app }) {
                 }}>
                     <div
                         className="img-application"
-                        style={{ backgroundImage: `url(${app.icon})` }}
+                        style={{
+                            backgroundImage: isVisible ? `url(${app.icon})` : 'none'
+                        }}
                     />
                     <span className="name-application">{app.name}</span>
                 </div>

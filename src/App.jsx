@@ -1,10 +1,16 @@
 import { useState, useEffect } from 'react';
 import './App.css';
-import IDES from './IDES';
-import Standard from './Standard';
-import Browsers from './Browsers';
-import Engines from './Engines';
-import LocalAI from './LocalAI';
+import IDES, { ides } from './IDES';
+import Standard, { standardApplications } from './Standard';
+import Browsers, { browsers } from './Browsers';
+import Engines, { engines } from './Engines';
+
+const allAppNames = [
+    ...standardApplications,
+    ...browsers,
+    ...ides,
+    ...engines
+].map(app => app.name);
 
 const allIcons = [
     "https://www.google.com/chrome/static/images/chrome-logo-m100.svg",
@@ -42,100 +48,99 @@ const allIcons = [
 
 function App() {
     const [page, setPage] = useState(0);
+    const [headerTitle, setHeaderTitle] = useState("Application Link Tree");
 
     const handlePage = (newPage) => {
         setPage(newPage);
     };
 
     useEffect(() => {
+        if (allIcons.length === 0) return;
+
+        let lastIndex = -1;
+        const speedMs = 150;
+
+        const intervalId = setInterval(() => {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * allIcons.length);
+            } while (allIcons.length > 1 && randomIndex === lastIndex);
+            lastIndex = randomIndex;
+
+            let link = document.querySelector("link[rel*='icon']");
+            if (!link) {
+                link = document.createElement('link');
+                link.rel = 'icon';
+                document.head.appendChild(link);
+            }
+            link.href = allIcons[randomIndex];
+        }, speedMs);
+
+        return () => clearInterval(intervalId);
+    }, []);
+
+    useEffect(() => {
+        if (allAppNames.length === 0) return;
+
         let isMounted = true;
-        let animationFrameId;
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
+        const defaultTitle = "Application Link Tree";
 
-        const startHyperFavicon = async () => {
-            const canvas = document.createElement('canvas');
-            canvas.width = 32;
-            canvas.height = 32;
-            const ctx = canvas.getContext('2d');
+        const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-            const promises = allIcons.map((url) => {
-                return new Promise((resolve) => {
-                    const img = new Image();
-                    img.crossOrigin = 'anonymous';
-                    img.src = url.startsWith('//') ? `https:${url}` : url;
-
-                    img.onload = () => {
-                        try {
-                            ctx.clearRect(0, 0, 32, 32);
-                            ctx.drawImage(img, 0, 0, 32, 32);
-                            resolve(canvas.toDataURL('image/png'));
-                        } catch {
-                            resolve(null); 
-                        }
-                    };
-                    img.onerror = () => resolve(null);
-                });
-            });
-
-            const validIcons = (await Promise.all(promises)).filter(Boolean);
-            if (!isMounted || validIcons.length === 0) return;
-
-            let lastIndex = -1;
-            let lastTime = 0;
-            const speedMs = 50; 
-
-            const updateFavicon = (timestamp) => {
-                if (!isMounted) return;
-
-                if (timestamp - lastTime >= speedMs) {
-                    lastTime = timestamp;
-
-                    let randomIndex;
-                    do {
-                        randomIndex = Math.floor(Math.random() * validIcons.length);
-                    } while (validIcons.length > 1 && randomIndex === lastIndex);
-                    lastIndex = randomIndex;
-
-                    const oldLink = document.querySelector("link[rel*='icon']");
-                    const newLink = document.createElement('link');
-                    newLink.rel = 'icon';
-                    newLink.type = 'image/png';
-                    newLink.href = validIcons[randomIndex];
-
-                    if (oldLink) {
-                        document.head.replaceChild(newLink, oldLink);
-                    } else {
-                        document.head.appendChild(newLink);
-                    }
-                }
-
-                animationFrameId = requestAnimationFrame(updateFavicon);
-            };
-
-            animationFrameId = requestAnimationFrame(updateFavicon);
+        const generateGlitch = (length) => {
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
         };
 
-        startHyperFavicon();
+        const runTitleCycle = async () => {
+            while (isMounted) {
+                setHeaderTitle(defaultTitle);
+                await sleep(2500);
+                if (!isMounted) break;
+
+                const randomApp = allAppNames[Math.floor(Math.random() * allAppNames.length)];
+
+                for (let i = 0; i < 6; i++) {
+                    if (!isMounted) break;
+                    setHeaderTitle(generateGlitch(randomApp.length));
+                    await sleep(35);
+                }
+                if (!isMounted) break;
+
+                setHeaderTitle(randomApp);
+                await sleep(400);
+                if (!isMounted) break;
+
+                for (let i = 0; i < 4; i++) {
+                    if (!isMounted) break;
+                    setHeaderTitle(generateGlitch(defaultTitle.length));
+                    await sleep(35);
+                }
+            }
+        };
+
+        runTitleCycle();
 
         return () => {
             isMounted = false;
-            if (animationFrameId) cancelAnimationFrame(animationFrameId);
         };
     }, []);
-
-
 
 
     return (
         <>
             <header>
-                <h1>Application Link Tree</h1>
+                <h1 id='title-page'>{headerTitle}</h1>
                 <nav>
                     <ul>
                         <li className={page === 0 ? 'selected' : ''} onClick={() => handlePage(0)}>Standard</li>
                         <li className={page === 1 ? 'selected' : ''} onClick={() => handlePage(1)}>Browsers</li>
                         <li className={page === 2 ? 'selected' : ''} onClick={() => handlePage(2)}>IDES</li>
                         <li className={page === 3 ? 'selected' : ''} onClick={() => handlePage(3)}>Engines</li>
-                        <li className={page === 4 ? 'selected' : ''} onClick={() => handlePage(4)}>Local AI</li>
                     </ul>
                 </nav>
             </header>
