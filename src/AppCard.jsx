@@ -4,20 +4,16 @@ function AppCard({ app }) {
     const cardRef = useRef(null);
     const [isVisible, setIsVisible] = useState(false);
 
-    useEffect(() => {
+        useEffect(() => {
         const element = cardRef.current;
         if (!element) return;
 
         const observer = new IntersectionObserver(
             ([entry]) => {
-                if (entry.isIntersecting) {
-                    setIsVisible(true);
-                    observer.unobserve(element);
-                }
+                setIsVisible(entry.isIntersecting);
             },
             {
-                threshold: 0,
-                rootMargin: '50px' 
+                threshold: 0.1
             }
         );
 
@@ -25,6 +21,7 @@ function AppCard({ app }) {
 
         return () => observer.disconnect();
     }, []);
+
 
     return (
         <div
