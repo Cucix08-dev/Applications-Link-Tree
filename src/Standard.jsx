@@ -49,7 +49,7 @@ export const standardApplications = [
     {
         name: "Cisco Packet Tracer",
         icon: "https://img.utdstc.com/icon/3c9/4ad/3c94adae7a0cb3ecc5d94d0bc68cc1e3100754ec58d905936c2f0c2742843c98:600",
-        url: "https://www.netacad.com/packet-tracer-download"
+        url: "https://www.netacad.com/resources/lab-downloads?courseLang=en-US"
     },
     {
         name: "TunnelBear",
