@@ -1,5 +1,5 @@
 import AppCard from './AppCard';
-import { standardApplications } from "./ts/const-arrays/standardApplications";
+import { standardApplications } from "./ts/constants/standardApplications";
 
 function Standard() {
     return (

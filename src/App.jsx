@@ -8,10 +8,10 @@ import Browsers from './Browsers';
 import Engines from './Engines';
 
 {/* IMPORT ARRAYS */}
-import { ides } from "./ts/const-array/ides";
-import { standardApplications } from "./ts/const-array/standardApplications";
-import { browsers } from "./ts/const-array/browsers";
-import { engines } from "./ts/const-array/engines";
+import { ides } from "./ts/constants/ides";
+import { standardApplications } from "./ts/constants/standardApplications";
+import { browsers } from "./ts/constants/browsers";
+import { engines } from "./ts/constants/engines";
 
 const allAppNames = [
     ...standardApplications,

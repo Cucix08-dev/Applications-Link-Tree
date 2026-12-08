@@ -1,5 +1,5 @@
 import AppCard from './AppCard';
-import { ides } from "./ts/const-array/ides";
+import { ides } from "./ts/constants/ides";
 
 function IDES() {
     return (

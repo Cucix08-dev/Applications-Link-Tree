@@ -1,5 +1,5 @@
 import AppCard from './AppCard';
-import { browsers } from "./ts/const-array/browsers";
+import { browsers } from "./ts/constants/browsers";
 
 function Browsers() {
     return (
