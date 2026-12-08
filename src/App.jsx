@@ -1,9 +1,17 @@
 import { useState, useEffect } from 'react';
 import './App.css';
-import IDES, { ides } from './IDES';
-import Standard, { standardApplications } from './Standard';
-import Browsers, { browsers } from './Browsers';
-import Engines, { engines } from './Engines';
+
+{/* IMPORT JSX */}
+import IDES  from './IDES';
+import Standard from './Standard';
+import Browsers from './Browsers';
+import Engines from './Engines';
+
+{/* IMPORT ARRAYS */}
+import { ides } from "./ts/const-array/ides";
+import { standardApplications } from "./ts/const-array/standardApplications";
+import { browsers } from "./ts/const-array/browsers";
+import { engines } from "./ts/const-array/engines";
 
 const allAppNames = [
     ...standardApplications,
@@ -150,7 +158,6 @@ function App() {
                 {page === 1 && <Browsers setPage={setPage} />}
                 {page === 2 && <IDES setPage={setPage} />}
                 {page === 3 && <Engines setPage={setPage} />}
-                {page === 4 && <LocalAI setPage={setPage} />}
             </main>
         </>
     );
